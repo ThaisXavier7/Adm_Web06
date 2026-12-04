@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iron Fitness | Transforme seu corpo</title>
+  <meta name="description" content="Iron Fitness: conheça nossa academia, descubra nossos treinos e faça seu cadastro.">
+
+  <style>
+    :root {
+      --vermelho: #e50914;
+      --vermelho-esc: #b20710;
+      --vermelho-claro: #fff0f0;
+      --bg: #f5f5f5;
+      --card: #fff;
+      --txt: #202020;
+      --suave: #555;
+      --borda: #ccc;
+      --erro: #b91c1c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0
+    }
+
+    html {
+      font-size: 16px;
+      scroll-behavior: smooth
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      html {
+        scroll-behavior: auto
+      }
+
+      * {
+        transition: none !important
+      }
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--bg);
+      color: var(--txt);
+      line-height: 1.6;
+      padding: 16px;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #f59e0b;
+      outline-offset: 3px;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -60px;
+      left: 12px;
+      background: var(--vermelho);
+      color: white;
+      padding: 10px;
+      z-index: 9999;
+    }
+
+    .skip-link:focus {
+      top: 12px
+    }
+
+    .a11y-bar {
+      max-width: 850px;
+      margin: 0 auto 12px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .a11y-bar button {
+      padding: 7px 12px;
+      border: 1px solid var(--vermelho);
+      border-radius: 5px;
+      background: white;
+      color: var(--vermelho-esc);
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .a11y-bar button:hover,
+    .a11y-bar button[aria-pressed="true"] {
+      background: var(--vermelho);
+      color: white;
+    }
+
+    .container {
+      max-width: 850px;
+      margin: auto;
+      background: var(--card);
+      padding: 24px;
+      border-radius: 10px;
+      border: 1px solid var(--borda);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 3px solid var(--vermelho);
+      padding-bottom: 15px;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      color: var(--vermelho);
+      font-size: 1.5rem;
+      font-weight: 900;
+      letter-spacing: 1px
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 12px;
+      flex-wrap: wrap
+    }
+
+    nav a {
+      color: var(--txt);
+      font-weight: bold;
+      text-decoration: none;
+      padding: 5px
+    }
+
+    nav a:hover {
+      color: var(--vermelho)
+    }
+
+    h1 {
+      font-size: 2rem;
+      color: var(--vermelho);
+      margin-bottom: 8px
+    }
+
+    h2 {
+      font-size: 1.3rem;
+      color: var(--vermelho);
+      margin: 20px 0 10px
+    }
+
+    .sub {
+      color: var(--suave);
+      margin-bottom: 18px
+    }
+
+    .banner {
+      background: linear-gradient(120deg, #111, #333);
+      color: white;
+      padding: 35px 20px;
+      border-radius: 10px;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .banner h2 {
+      color: white;
+      font-size: 2rem;
+      margin: 0 0 10px
+    }
+
+    .banner p {
+      color: #eee
+    }
+
+    .banner strong {
+      color: #ff3333
+    }
+
+    .destaques {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .destaque {
+      background: #1c1c1c;
+      color: white;
+      border-radius: 8px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .destaque span {
+      font-size: 2rem
+    }
+
+    .destaque h3 {
+      color: #ff3333;
+      margin: 8px 0
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-top: 56.25%;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #111;
+      margin: 12px 0;
+    }
+
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .media-tools {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px
+    }
+
+    .btn-sec {
+      background: var(--vermelho-claro);
+      color: var(--vermelho-esc);
+      border: 1px solid var(--vermelho);
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .box-apoio {
+      background: var(--vermelho-claro);
+      border-left: 4px solid var(--vermelho);
+      padding: 12px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .box-apoio.show {
+      display: block
+    }
+
+    .form-box {
+      background: #fff5f5;
+      padding: 18px;
+      border-radius: 8px;
+      border-left: 4px solid var(--vermelho);
+      margin: 20px 0;
+    }
+
+    .campo {
+      margin-bottom: 12px
+    }
+
+    .campo label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 4px
+    }
+
+    .campo input,
+    .campo select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #999;
+      border-radius: 6px;
+      font: inherit;
+      background: white;
+      color: #202020;
+    }
+
+    .campo input[aria-invalid="true"] {
+      border: 2px solid var(--erro);
+      background: #fef2f2;
+    }
+
+    .erro-txt {
+      color: var(--erro);
+      font-size: .8rem;
+      font-weight: bold;
+      display: none
+    }
+
+    .erro-txt.show {
+      display: block
+    }
+
+    fieldset {
+      border: 1px solid #999;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 12px
+    }
+
+    legend {
+      font-weight: bold;
+      padding: 0 5px
+    }
+
+    .btn-pri {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 13px;
+      background: var(--vermelho);
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-pri:hover {
+      background: var(--vermelho-esc)
+    }
+
+    .ok-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 6px;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: bold;
+    }
+
+    .ok-box.show {
+      display: block
+    }
+
+    .leads-box {
+      margin-top: 12px;
+      font-size: .85rem;
+      color: var(--suave)
+    }
+
+    footer {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid var(--borda);
+      text-align: center;
+      font-size: .85rem;
+      color: var(--suave);
+    }
+
+    footer a {
+      color: var(--vermelho-esc);
+      font-weight: bold
+    }
+
+    .cookie-dlg {
+      position: fixed;
+      bottom: 14px;
+      left: 14px;
+      right: 14px;
+      max-width: 520px;
+      margin: auto;
+      background: var(--card);
+      color: var(--txt);
+      border: 2px solid var(--vermelho);
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .22);
+      z-index: 999;
+    }
+
+    .cookie-dlg.hidden {
+      display: none
+    }
+
+    .cookie-btns {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px
+    }
+
+    .cookie-btns button {
+      flex: 1;
+      padding: 9px;
+      border-radius: 6px;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .btn-rej {
+      background: #ddd;
+      color: #111
+    }
+
+    body.dark {
+      --bg: #111;
+      --card: #1e1e1e;
+      --txt: #eee;
+      --suave: #bbb;
+      --borda: #444;
+      --vermelho-claro: #382020;
+    }
+
+    body.dark .form-box,
+    body.dark .box-apoio {
+      background: #382020
+    }
+
+    body.dark .campo input,
+    body.dark .campo select {
+      background: #222;
+      color: white;
+      border-color: #666;
+    }
+
+    body.dark .a11y-bar button {
+      background: #222;
+      color: white
+    }
+
+    body.dark .btn-sec {
+      color: #ffaaaa
+    }
+
+    @media(max-width:550px) {
+      .container {
+        padding: 16px
+      }
+
+      header {
+        align-items: flex-start
+      }
+
+      nav ul {
+        gap: 5px
+      }
+
+      h1 {
+        font-size: 1.6rem
+      }
+
+      .banner h2 {
+        font-size: 1.5rem
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+  <div id="anuncio" class="sr-only" aria-live="polite"></div>
+
+  <aside class="a11y-bar" aria-label="Ferramentas de acessibilidade">
+    <button type="button" onclick="mudarFonte(-2)">A-</button>
+    <button type="button" onclick="resetFonte()">Padrão</button>
+    <button type="button" onclick="mudarFonte(2)">A+</button>
+    <button type="button" id="btnDark" aria-pressed="false" onclick="toggleDark(this)">🌙 Modo Escuro</button>
+    <button type="button" onclick="alert('Configure o VLibras para ativar a tradução em Libras.')">🤟
+      Libras</button>
+  </aside>
+
+  <div class="container">
+    <header>
+      <strong class="logo">💪 IRON FITNESS</strong>
+      <nav aria-label="Navegação principal">
+        <ul>
+          <li><a href="#sec-inicio">Início</a></li>
+          <li><a href="#sec-video">Treinos</a></li>
+          <li><a href="#sec-form">Cadastro</a></li>
+          <li><a href="#sec-guia">Guia</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="conteudo-principal" tabindex="-1">
+
+      <section id="sec-inicio">
+        <h1>IRON FITNESS: Supere seus limites!</h1>
+        <p class="sub">Sua transformação começa aqui. Treine com dedicação, conquiste seus objetivos e alcance
+          sua melhor versão.</p>
+
+        <div class="banner">
+          <h2>SEU FOCO. SUA FORÇA. SUA CONQUISTA.</h2>
+          <p>Na <strong>Iron Fitness</strong>, cada treino é uma oportunidade de evoluir.</p>
+          <p>Não desista. Seja mais forte a cada dia!</p>
+        </div>
+
+        <div class="destaques">
+          <div class="destaque">
+            <span>🏋️</span>
+            <h3>Musculação</h3>
+            <p>Desenvolva força e massa muscular.</p>
+          </div>
+          <div class="destaque">
+            <span>🔥</span>
+            <h3>Emagrecimento</h3>
+            <p>Melhore seu condicionamento físico.</p>
+          </div>
+          <div class="destaque">
+            <span>💪</span>
+            <h3>Qualidade de Vida</h3>
+            <p>Cuide da saúde e do bem-estar.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="sec-video" aria-labelledby="t-vid">
+        <h2 id="t-vid">1. Conheça a Iron Fitness</h2>
+        <p>Conheça nosso conteúdo e descubra a importância dos exercícios físicos, da musculação e de uma rotina
+          saudável.</p>
+
+        <div class="video-wrap">
+          <iframe loading="lazy" src="https://www.canva.com/design/DAHcmURb24o/phKjGKIpNxLl_fWKHiVomw/watch?embed"
+            title="Vídeo institucional da academia Iron Fitness" allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="media-tools">
+          <button type="button" class="btn-sec" aria-expanded="false" aria-controls="boxAudio"
+            onclick="toggleApoio('boxAudio',this)">🔊 Descrição do Conteúdo</button>
+          <button type="button" class="btn-sec" aria-expanded="false" aria-controls="boxTrans"
+            onclick="toggleApoio('boxTrans',this)">📄 Transcrição</button>
+        </div>
+
+        <div id="boxAudio" class="box-apoio">
+          <strong>Descrição:</strong>
+          O conteúdo apresenta a Iron Fitness e o universo da atividade física, destacando a importância dos
+          exercícios para o desenvolvimento muscular, força e condicionamento físico.
+        </div>
+
+        <div id="boxTrans" class="box-apoio">
+          <strong>Transcrição:</strong>
+          A prática regular de exercícios físicos contribui para a saúde, melhora a disposição, fortalece os
+          músculos e ajuda a manter uma vida mais saudável.
+        </div>
+      </section>
+
+      <section id="sec-form" class="form-box" aria-labelledby="t-form">
+        <h2 id="t-form" style="margin-top:0;">2. Faça seu cadastro na Iron Fitness!</h2>
+        <p>Preencha seus dados e demonstre seu interesse em fazer parte da nossa academia.</p>
+
+        <form id="formIdeal" novalidate>
+          <div class="campo">
+            <label for="bNome">Nome completo *</label>
+            <input id="bNome" type="text" autocomplete="name" aria-required="true" aria-describedby="errNome">
+            <div id="errNome" class="erro-txt" role="alert">Por favor, informe seu nome completo.</div>
+          </div>
+
+          <div class="campo">
+            <label for="bEmail">Seu melhor e-mail *</label>
+            <input id="bEmail" type="email" autocomplete="email" aria-required="true" aria-describedby="errEmail">
+            <div id="errEmail" class="erro-txt" role="alert">Informe um e-mail válido.</div>
+          </div>
+
+          <div class="campo">
+            <label for="bTelefone">Telefone</label>
+            <input id="bTelefone" type="tel" autocomplete="tel" placeholder="(31) 99999-9999">
+          </div>
+
+          <fieldset>
+            <legend>Qual é seu principal objetivo? *</legend>
+            <label><input type="radio" name="bObjetivo" value="Hipertrofia" checked> Hipertrofia</label><br>
+            <label><input type="radio" name="bObjetivo" value="Emagrecimento"> Emagrecimento</label><br>
+            <label><input type="radio" name="bObjetivo" value="Condicionamento físico"> Condicionamento
+              físico</label><br>
+            <label><input type="radio" name="bObjetivo" value="Qualidade de vida"> Qualidade de vida</label>
+          </fieldset>
+
+          <button type="submit" class="btn-pri">📩 Quero fazer parte da Iron Fitness!</button>
+          <div id="bOk" class="ok-box" aria-live="polite"></div>
+          <div id="bLista" class="leads-box"></div>
+        </form>
+      </section>
+
+      <section id="sec-guia" aria-label="Material de treinamento">
+        <h2>3. Guia de Treinamento</h2>
+        <p>Acesse nosso material informativo e conheça dicas para melhorar sua rotina de exercícios.</p>
+        <a href="pdf/guia-iron-fitness.pdf" class="btn-pri" target="_blank" rel="noopener">📄 Abrir Guia Iron
+          Fitness (PDF)</a>
+      </section>
+
+    </main>
+
+    <footer>
+      <p>&copy; 2026 Iron Fitness - Todos os direitos reservados.</p>
+      <p><a href="#privacidade"
+          onclick="document.getElementById('cookieIdeal').classList.remove('hidden');return false;">Preferências
+          de Privacidade (LGPD)</a></p>
+      <p>Transformando esforço em resultados! 💪</p>
+    </footer>
+  </div>
+
+  <div id="cookieIdeal" class="cookie-dlg hidden" role="dialog" aria-labelledby="cTit" aria-describedby="cDesc">
+    <p id="cTit"><strong>Respeitamos sua privacidade (LGPD)</strong></p>
+    <p id="cDesc">Este site salva informações do cadastro localmente neste navegador. Os dados não são enviados para
+      um servidor.</p>
+    <div class="cookie-btns">
+      <button type="button" class="btn-rej" onclick="salvarLgpd('rejected')">Rejeitar</button>
+      <button type="button" class="btn-pri" onclick="salvarLgpd('accepted')">Aceitar</button>
+    </div>
+  </div>
+
+  <script>
+    function anunciar(msg) {
+      document.getElementById("anuncio").textContent = msg;
+    }
+
+    function mudarFonte(d) {
+      var atual = parseFloat(getComputedStyle(document.documentElement).fontSize) || 16;
+      var novo = Math.max(12, Math.min(24, atual + d));
+      document.documentElement.style.fontSize = novo + "px";
+      anunciar("Fonte ajustada para " + novo + " pixels.");
+    }
+
+    function resetFonte() {
+      document.documentElement.style.fontSize = "16px";
+      anunciar("Fonte padrão restaurada.");
+    }
+
+    function toggleDark(btn) {
+      var on = document.body.classList.toggle("dark");
+      btn.setAttribute("aria-pressed", String(on));
+      anunciar(on ? "Modo escuro ativado." : "Modo escuro desativado.");
+    }
+
+    function toggleApoio(id, btn) {
+      var box = document.getElementById(id);
+      var aberto = box.classList.toggle("show");
+      btn.setAttribute("aria-expanded", String(aberto));
+    }
+
+    function renderLeads() {
+      var arr = JSON.parse(localStorage.getItem("iron_fitness_leads") || "[]");
+      var el = document.getElementById("bLista");
+      el.textContent = arr.length ? "Cadastros salvos neste navegador: " + arr.length : "";
+    }
+
+    document.getElementById("formIdeal").addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      var nome = document.getElementById("bNome");
+      var email = document.getElementById("bEmail");
+      var telefone = document.getElementById("bTelefone");
+      var eN = document.getElementById("errNome");
+      var eE = document.getElementById("errEmail");
+      var okBox = document.getElementById("bOk");
+      var primeiro = null;
+
+      okBox.classList.remove("show");
+
+      if (!nome.value.trim()) {
+        nome.setAttribute("aria-invalid", "true");
+        eN.classList.add("show");
+        primeiro = nome;
+      } else {
+        nome.removeAttribute("aria-invalid");
+        eN.classList.remove("show");
+      }
+
+      var emailValido = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim());
+
+      if (!emailValido) {
+        email.setAttribute("aria-invalid", "true");
+        eE.classList.add("show");
+        if (!primeiro) primeiro = email;
+      } else {
+        email.removeAttribute("aria-invalid");
+        eE.classList.remove("show");
+      }
+
+      if (primeiro) {
+        primeiro.focus();
+        return;
+      }
+
+      var objetivo = document.querySelector('input[name="bObjetivo"]:checked').value;
+      var arr = JSON.parse(localStorage.getItem("iron_fitness_leads") || "[]");
+
+      arr.push({
+        nome: nome.value.trim(),
+        email: email.value.trim(),
+        telefone: telefone.value.trim(),
+        objetivo: objetivo,
+        data: new Date().toLocaleDateString("pt-BR")
+      });
+
+      localStorage.setItem("iron_fitness_leads", JSON.stringify(arr));
+
+      okBox.textContent = "✅ Cadastro realizado com sucesso! Bem-vindo à Iron Fitness!";
+      okBox.classList.add("show");
+
+      this.reset();
+      renderLeads();
+      anunciar("Cadastro realizado com sucesso.");
+    });
+
+    function salvarLgpd(escolha) {
+      localStorage.setItem("iron_fitness_lgpd", escolha);
+      document.getElementById("cookieIdeal").classList.add("hidden");
+      anunciar("Preferência de privacidade salva.");
+    }
+
+    if (!localStorage.getItem("iron_fitness_lgpd")) {
+      document.getElementById("cookieIdeal").classList.remove("hidden");
+    }
+
+    renderLeads();
+  </script>
+
+</body>
+
+</html>
